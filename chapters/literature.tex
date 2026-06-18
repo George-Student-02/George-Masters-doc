@@ -1,0 +1,694 @@
+\mychapter{literature}{literature}{}
+\label{chap:literature}
+
+\section{Theoretical framework}
+This section will discuss some of the terminology used in this study to provide a better understanding of the problem being addressed. It begins by introducing agile software development as a methodology, providing context for the environment in which the problem exists. It then progresses to some of the key concepts used in agile software development, with a particular focus on user stories, what they are, how they are written, and why they are important. The discussion then shifts to how effort is estimated in software projects, examining the challenges that make accurate estimation difficult and the techniques that practitioners currently rely on. Subsequently, the role of user stories in the estimation process is explored in greater detail, highlighting why they serve as a useful input for automated approaches. Finally, this section introduces machine learning and the core terminology associated with it, laying the groundwork for understanding the methods applied in this study. Collectively, this section aims to bridge the gap between understanding the problem and engaging meaningfully with the proposed solution.
+
+
+\subsection{Agile methodology}
+\subsubsection{Agile software development}
+Agile software development is a lightweight, people-centric framework that was developed in response to traditional plan-driven methodologies. Practitioners increasingly identified these approaches as being too mechanistic and overly reliant on documentation to manage volatile business environments effectively and efficiently. The movement was formally unified in 2001 with the publication of the Agile Manifesto \citep{RN17}.
+
+Building on these origins, the Manifesto for Agile Software Development provides a set of guiding principles articulated through four core values, as shown in Figure \ref{agile_values}. These values are further supported by 12 principles that emphasise, among other things, the importance of satisfying customers through early and continuous delivery \citep{RN20}.
+
+
+\begin{table}[h]
+\centering
+\caption{The Four Values of the Agile Manifesto}
+\label{agile_values}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{4.5cm}|}
+\hline
+\textbf{Agile Value} \\
+\hline
+Individuals and interactions over processes and tools \\
+\hline
+Working software over comprehensive documentation \\
+\hline
+Customer collaboration over contract negotiation \\
+\hline
+Responding to change over following a plan \\
+\hline
+\end{tabular}
+\end{table}
+The evolution of agile software development can be traced back to early iterative concepts, such as NASA's 1950 Mercury project and the 1968 formalisation of software engineering. The term "Scrum" was first used in 1986 to describe an adaptive approach to product development borrowed from the sport of rugby. In the 1990s, practitioners independently created lightweight alternatives to rigid traditional models, leading to the Dynamic Systems Development Method (1994), Scrum (1995), Extreme Programming (1996), and Feature-Driven Development (1997). The Agile Manifesto was formalised in February 2001. Since then, the movement has grown through the establishment of the Agile Alliance and the introduction of additional frameworks such as Agile Modelling (2002), while continuing to adapt to new technology challenges \citep{RN17}. Figure \ref{Agile_timeline} visually demonstrates this evolution in the timeline.
+
+The agile methodology offers numerous advantages, such as allowing clients to continuously modify requirements. However, it has significant drawbacks. One major drawback is that completion time and costs increase because of these constant changes in requirements \citep{Butt2023Prediction}. Furthermore, due to the flexible nature of Agile, accurately estimating project effort is very difficult, which can lead to project failure. As reported in the CHAOS report, cited by \citet{IQBAL2024103114}, 75\% of project failures stem from going over budget due to incorrect estimation. Additionally, the reliability of Agile depends heavily on internal factors such as team expertise, composition, and communication. Issues in these areas can cause a chain reaction of inaccuracies that hinder the entire project \citep{IQBAL2024103114}.
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=1\linewidth]{Agile_timeline.pdf}
+    \caption{Evolution of agile software engineering}
+    \label{Agile_timeline}
+\end{figure}
+\newpage
+
+
+\subsubsection{Scrum}
+Scrum is a framework that is used within agile software development, where software is developed through repeated, time-boxed cycles known as sprints. A sprint is usually between two and four weeks. Agile teams express their requirements in the form of user stories, which serve as the primary completion goals in a sprint \citep{choetkiertikulDeepLearningModel2016}. User stories will be explored in the next section. The success of a scrum is greatly dependent on the accurate estimation of the user stories to ensure that there is effective project planning, resource allocation and budgeting \citep{10664177}. \newline
+
+
+\subsubsection{User Stories}
+User stories are descriptions of software system functionality from an end-user perspective. First introduced in Extreme Programming, they provide a casual yet effective substitute for extensive written requirements by focusing on verbal communication and a shared understanding of user needs. Each user story comprises three key components: a concise written description used for planning (the "card"), continuous conversations that clarify details, and acceptance tests that confirm completion. Good stories typically follow the INVEST mnemonic, meaning they are Independent, Negotiable, Valuable, Estimable, Small, and Testable. In practice, they are frequently written using a template such as "As a... I want..." from the perspective of a specific user role \citep{RN23}.
+
+User stories are typically authored by Product Owners (POs) or Requirements Engineers, often working collaboratively. Product Owners are specialised stakeholders with deep mastery of business processes, responsible for specifying the requirements needed to develop or maintain a software system. While these roles serve as the primary writers, there is a significant push within agile development to involve non-technical stakeholders directly in writing user stories. Engaging these stakeholders is recognised as reducing misunderstandings, producing more accurate acceptance conditions, and enabling faster feedback \citep{Silva}. In practice, user stories are usually composed using preset templates in semi-structured natural language. Importantly, user stories are more than formal documents—they are promises made by the development team and stakeholders that promote clear communication and a shared understanding of the system's objectives and capabilities \citep{RN24}.
+
+User stories serve as a central mechanism in agile software development, embodying the Agile Manifesto's emphasis on working software and customer collaboration. Table \ref{User_stories_template} presents an example user story template, and Table \ref{User_stories_example} shows an example drawn from the \citet{choetkiertikulDeepLearningModel2016} dataset in the Moodle project.
+
+
+
+\begin{table}[h]
+    \centering
+    
+
+    \begin{tabular}{|p{0.33\textwidth}|p{0.33\textwidth}|p{0.33\textwidth}|}
+        \hline
+        \textbf{Title:} & \textbf{Priority:} & \textbf{Estimate:} \\
+        \hline
+        \multicolumn{3}{|p{\dimexpr0.99\textwidth-2\tabcolsep}|}{\textbf{User Story:}} \\
+        \multicolumn{3}{|p{\dimexpr0.99\textwidth-2\tabcolsep}|}{As a [description of user],} \\
+        \multicolumn{3}{|p{\dimexpr0.99\textwidth-2\tabcolsep}|}{I want [functionality]} \\
+        \multicolumn{3}{|p{\dimexpr0.99\textwidth-2\tabcolsep}|}{so that [benefit].} \\
+        \hline
+        \multicolumn{3}{|p{\dimexpr0.99\textwidth-2\tabcolsep}|}{\textbf{Acceptance Criteria:}} \\
+        \multicolumn{3}{|p{\dimexpr0.99\textwidth-2\tabcolsep}|}{Given [how things begin]} \\
+        \multicolumn{3}{|p{\dimexpr0.99\textwidth-2\tabcolsep}|}{When [action taken]} \\
+        \multicolumn{3}{|p{\dimexpr0.99\textwidth-2\tabcolsep}|}{Then [outcome of taking action]} \\
+        \hline
+    \end{tabular}
+    \caption{User stories template
+    \citep{RN29}}
+    \label{User_stories_template}
+\end{table}
+
+\begin{table}[h]
+    \centering
+    
+
+    \begin{tabular}{|p{0.33\textwidth}|p{0.33\textwidth}|p{0.33\textwidth}|}
+        \hline
+        \textbf{Title: Specify certain fields in database
+} & \textbf{Priority: Unknown} & \textbf{Estimate: 20} \\
+        \hline
+        \multicolumn{3}{|p{\dimexpr0.99\textwidth-2\tabcolsep}|}{\textbf{User Story:}} \\
+        \multicolumn{3}{|p{\dimexpr0.99\textwidth-2\tabcolsep}|}{\textbf{As} a Teacher, \textbf{I want} to specify whether a field must be filled in or not when creating a database \textbf{so that} I can prevent unnecessary information from entering the database.} \\
+        \hline
+        \multicolumn{3}{|p{\dimexpr0.99\textwidth-2\tabcolsep}|}{\textbf{Acceptance Criteria:}} \\
+        \multicolumn{3}{|p{\dimexpr0.99\textwidth-2\tabcolsep}|}{\textbf{Given} the moodle website structure, \textbf{when} teachers create a database, \textbf{then} the teacher should be able to specify whether a field must be filled in or not  } \\
+        \hline
+    \end{tabular}
+    \caption{User stories Example
+    \citep{choetkiertikulDeepLearningModel2016}}
+    \label{User_stories_example}
+\end{table}
+\newpage
+
+
+
+
+
+
+
+
+
+\subsection{Effort Estimation}
+\subsubsection{Software Effort Estimation Theory}
+Estimation of software development effort is a crucial aspect of software engineering. It enables engineers to anticipate, forecast, and predict the schedule, manpower, and budget required for projects. Accurate estimates prove essential at all stages of project management, including planning, monitoring, and control. In contrast, inaccurate estimates can cause serious problems: overestimation often results in financial losses for an organisation, whereas underestimation frequently leads to poor software quality or project failure \citep{RN31}.
+
+Estimation techniques generally fall into three categories: expert judgement, parametric or algorithmic models, and machine learning methods. Expert judgement involves consulting one or more experts who make effort estimates based on past data and their knowledge of the project. Parametric models rely on statistical or analytical formulas derived from software size and project characteristics to determine costs. Machine learning methods are data-driven, non-parametric techniques that use historical project data to make precise predictions; common examples include artificial neural networks, regression models, Bayesian networks, and analogy-based models. Each technique carries specific strengths and weaknesses, and its effectiveness often depends on the type of historical data available and the particular project context \citep{RN31}. Figure \ref{effortcats} visually summarises these three categories.
+\newline
+
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=1\linewidth]{EffortEstCat.png}
+    \caption{The three categories of software effort estimation}
+    \label{effortcats}
+\end{figure}
+
+\subsubsection{Agile Estimation Techniques and Frameworks}
+Agile teams must be able to estimate the effort or duration required to implement a user story. A wide array of estimation techniques is available, ranging from simple collaborative methods to complex data-driven approaches. These techniques can be grouped by their purpose and level of precision.
+
+For quick, early-stage estimates or managing large backlogs, T-Shirt Sizing and Dot Voting provide visual and engaging ways to gauge effort rapidly. To enhance precision and minimize cognitive biases such as anchoring, Sprint Poker (also known as Planning Poker) uses a gamified consensus-building process, while the Three-Point Method offers a nuanced view by considering optimistic, pessimistic, and most-likely scenarios. For efficiently organizing massive backlogs, Affinity Estimation and the Bucket System allow teams to group stories by relative size or complexity. More specialized approaches include \gls{wsjf} for prioritizing economic value in SAFe environments, Story Counting for teams focused on velocity, and Probabilistic Forecasting, which uses historical data to predict completion likelihood. Ultimately, the choice of technique should align with the team's specific goals, such as fostering collaboration, handling uncertainty, or achieving high precision \citep{RN30}. Examples of some of the methods are shown below.
+
+In contrast to agile estimation, traditional software estimation differs fundamentally in philosophy, precision, and timing within the project lifecycle. Traditional techniques aim for accurate prediction based on formal documentation and strict budget control. Agile development, by contrast, is iterative and adaptable, reflecting that requirements evolve over time. Agile teams typically focus on short-term forecasting rather than long-term predictions. Whereas traditional estimation seeks to minimize uncertainty before development begins, agile estimation accepts uncertainty as inherent and manages it through continuous feedback and incremental delivery.
+
+
+
+
+
+\begin{paracol}{2}
+\begin{tcolorbox}[title=T-Shirt Sizing]
+\textbf{Example:} User story difficulty is represented by t-shirt sizes, for example: Password reset = XS, user login = S, payment = M, MFA = L \newline
+\vphantom{.} \newline
+\label{box:first}
+\end{tcolorbox}
+
+\switchcolumn
+
+\begin{tcolorbox}[title=Dot Voting]
+\textbf{Example:} Team members place a limited number of dots on stories they believe are most important. For example a team receives 5 dots each to place on stories. The story with the most dots is selected.
+\end{tcolorbox}
+
+\switchcolumn*
+
+\begin{tcolorbox}[title=Sprint Poker]
+\textbf{Example:} Four team members privately select cards showing 3, 5, 8, and 13 story points. Redone multiple times until consensus is reached.
+\vphantom{.} \newline
+\vphantom{.} \newline
+\end{tcolorbox}
+
+\switchcolumn
+
+\begin{tcolorbox}[title=Three-Point]
+\textbf{Example:}For a story, a developer estimates a optimistic estimate, pesimistic estimate and a most likely estimate. Story point is calculated as (Optimistic + 4 x Most likely + Pessimistic) / 6
+\label{box:last}
+\end{tcolorbox}
+\end{paracol}
+
+\newpage
+
+\subsection{Machine learning concepts}
+\subsubsection{Machine Learning for Software Engineering}
+\gls{ml} is an area of artificial intelligence that focuses on developing computer programs capable of increasing their effectiveness at specific tasks through experience. It serves as a powerful alternative to traditional methods, particularly in domains that are poorly understood, contain enormous datasets with implicit patterns, or require systems that adapt to changing situations. \gls{ml} uses a variety of approaches, including supervised and unsupervised learning, depending on the problem and available data. Common algorithms include artificial neural networks, decision trees, and genetic programming, which automate tasks that would otherwise require human labour \citep{RN19}.
+
+The foundations of machine learning were laid long before the first electronic computers. Key mathematical principles, such as the Chain Rule (published between 1795 and 1805), would later prove essential for training neural networks. The conceptual framework of neural networks emerged in the mid-20th century, with significant milestones including the development of Backpropagation (1986), \gls{lstm} networks (1997), and \gls{resnet} (2015). This lineage culminated in the advent of the Transformer architecture, which now underpins many advanced AI systems \citep{RN1}. Figure \ref{ML_Timeline} presents a timeline of these developments.
+
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=1.1\linewidth]{ML_Timeline.png}
+    \caption{Timeline of machine learning adapted form \citet{schmidhuberAnnotatedHistoryModern2025}}
+    \label{ML_Timeline}
+\end{figure}
+
+Supervised learning is a paradigm in which a target function is learned from training data that includes the desired output. This method is particularly effective for software engineering tasks such as quality prediction, requirements acquisition, and reverse engineering, where historical data or examples of desired system behaviour are available. In contrast, unsupervised learning identifies hidden patterns or structures in data without labelled outputs. Unsupervised methods have been applied to software tasks, including program transformation, resource allocation, and generating project management schedules \citep{RN19}. A third paradigm, reinforcement learning, exists, but will not be expanded upon.
+
+Prior research on machine learning for software effort estimation has advanced significantly, establishing ML as an effective alternative to traditional algorithmic and expert-based methods. Early foundational work in the 1990s introduced \gls{cbr} and \gls{ibl}, which exploited project analogies to produce results competitive with conventional methods such as COCOMO and function points. Throughout the following decades, researchers regularly employed \gls{dt} and Artificial \gls{nn} due to their adaptability and capacity to model complex, nonlinear relationships without strict parametric assumptions. Some studies have investigated hybrid approaches, such as using Genetic Algorithms to optimise neural network predictors. More recently, the field has shifted toward \gls{eee}, which combines multiple "solo" techniques to mitigate the weaknesses of individual models and prioritise higher accuracy \citep{RN20}.
+
+Machine learning also provides a mechanism to measure and predict user story difficulty using data-driven pattern recognition. Manual estimation of user stories can be time-consuming and subjective. \gls{nlp} addresses this by transforming user stories into numerical representations that ML models can process. Supervised learning algorithms can then model the relationship between story content and required effort as either a regression or classification problem, predicting relative difficulty based on patterns observed in past projects. This approach enables teams to leverage historical data for more consistent and objective estimation. \newline
+
+\subsubsection{Natural Language Processing in Software Engineering}
+\gls{tr} is an element of \gls{ir} that focuses on using information stored primarily as textual data. To arrange and search through texts, it uses several statistical and mathematical models, including the Vector Space Model, Latent Semantic Analysis, and Latent Dirichlet Association. In contrast, \gls{nlp} offers methods for analyzing human language, such as sentiment analysis, stemming, and part-of-speech (POS) tagging. These two disciplines are commonly combined in software engineering to handle the enormous volume of unstructured data that records important developer knowledge and design choices, including requirements, problem reports, and source code comments. These methods are critical for facilitating program understanding and more than 20 distinct software evolution activities, from traceability link recovery to bug triage \citep{RN34}. 
+
+One of the fundamental limitations of \gls{nlu} is that present algorithms cannot fully interpret natural language, owing to the fact that the same meaning can be expressed in a multitude of ways. Human speech frequently deviates from norms due to poor grammar or omitted words, which people can readily navigate via inference, but machines find it difficult to recognise such deviations. Moreover, the computing demands are enormous; on modern GPUs, state-of-the-art deep learning models can require up to a week to train and rely heavily on specific initialisation and hyperparameter settings. Methodological hurdles also exist, as the frequent re-implementation of \gls{nlp} components from scratch makes it difficult for researchers to replicate previous outcomes. Furthermore, some clustering techniques fail to define class definitions, requiring expensive human data recoding, whereas traditional algorithms frequently lack the precision required for specific applications. Finally, many traditional language models are hindered by their unidirectionality, which limits the types of pre-training architectures that can be effectively utilised \citep{Abro2022Natural}. Figure \ref{NLP} visually shows the classification of Natural Language Processing.
+
+
+Natural Language processing can be divided into two categories: natural language understanding (NLU) and natural language generation (NLG).  NLU focuses on human–machine communication. advancing the process of text recognition and interpretation through several linguistic layers, such as pragmatics, phonology, morphology, syntax, and semantics. In contrast, NLG deals with machine-to-human communication, such as the generation of natural language text. Together, these two components enable human-computer communication, with NLU frequently acting as a requirement for NLG regulations. Nevertheless, a major obstacle still exists in the sector, as existing NLU algorithms are still unable to fully comprehend the intricate details of natural language \citep{Abro2022Natural}. Figure \ref{NLP} visually shows the classification of Natural Language Processing.
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=1\linewidth]{NLP_classication.png}
+    \caption{Broad \gls{nlp} classification adapted from \citep{Abro2022Natural}.
+    Definitions for Phonology, Morphology, Prammatics, syntax and pragmatics are from \citep{WhatPhonologyTwinkl}, \citep{WhatMorphologyWriting2022}, \citep{WhatPragmatics2022}, \citep{SyntaxSentenceStructure2026} and \citep{SemanticsLanguageLinguistics}
+    respectively}
+    \label{NLP}
+\end{figure}
+
+Natural language processing follows a specific process, that can be broken down into smaller, more manageable, parts. In order to prepare raw data for analysis, this pipeline usually starts with task-relevant data collecting and text cleaning. Sentence segmentation, word tokenization, and the elimination of non-essential words (stop-words) or punctuation are some of the activities used in the next preliminary processing stage to transform text into a canonical form. Lemmatization, which identifies a word's dictionary variation, and stemming, which eliminates suffixes to produce a basic word form, are more complex first steps. Next, features are developed to prepare data for modelling and evaluation. Language models are compared using certain metrics. In order to guarantee its continued efficacy, the best-performing model is then put into practice and continuously monitored and updated. Extended processing procedures, like syntactic parsing or Part-of-Speech (POS) tagging, may also be necessary for some complicated projects in order to find deeper links between elements \citep{elov_b_b_pipeline_2023}. The process is visually shown by figure \ref{NLP_Process}.
+
+\begin{center}
+\begin{tikzpicture}[
+    node distance=1.2cm,
+    every node/.style={
+        rectangle,
+        rounded corners,
+        draw=black,
+        align=center,
+        minimum width=5cm,
+        minimum height=1cm
+    },
+    arrow/.style={
+        thick,
+        ->,
+        >=Stealth
+    }
+]
+
+\node (data) {Data Collection};
+
+\node (clean) [below=of data] {Text Cleaning};
+
+\node (pre) [below=of clean] {Preliminary Processing};
+
+\node (adv) [below=of pre] {Advanced Normalization};
+
+\node (feature) [below=of adv] {Feature Engineering};
+
+\node (model) [below=of feature] {Modeling \& Evaluation};
+
+\node (deploy) [below=of model] {Deployment};
+
+\node (monitor) [below=of deploy] {Monitoring \& Updating};
+
+% Arrows
+\draw [arrow] (data) -- (clean);
+\draw [arrow] (clean) -- (pre);
+\draw [arrow] (pre) -- (adv);
+\draw [arrow] (adv) -- (feature);
+\draw [arrow] (feature) -- (model);
+\draw [arrow] (model) -- (deploy);
+\draw [arrow] (deploy) -- (monitor);
+
+\label{NLP_Process}
+\end{tikzpicture}
+\end{center}
+
+\newpage
+\subsubsection{Large language models}
+Large languade models are sophisticated artificial intelligence systems that have displayed remarkable skills in analyzing and creating text with human-level logic. From task-specific statistics and neural models to general-purpose systems trained on enormous text databases, these models represent a substantial advancement in natural language processing. LLms can simulate human performance on difficult linguistic tasks, such as translation, summarization, and conversational interaction, by using large datasets and expanding model parameters to tens or hundreds of billions. Furthermore, because of their enormous size, these models develop inherent capabilities, such as planning, reasoning, and decision-making, which enable them to be applied to a wide range of applications, such as autonomous agents and robots \citep{RN27}.
+
+
+Large Language Models (LLMs) mainly work on the transformer architecture and use a self-attention module as their main building block to quickly handle sequential data and identify long-range dependencies in text. As autoregressive models, these systems create full-text sequences by guessing the next token based on the chance distribution that is affected by the context of the previous token. The training phase involves improving the likelihood of these token sequences, allowing the model to mimic the complex patterns of language over large datasets. To improve their performance and ensure that they follow specific user instructions, LLMs frequently use in-context learning to generate responses based on specific prompts, as well as Reinforcement Learning from Human Feedback (RLHF), a fine-tuning technique that uses human-generated responses as rewards to help the model improve its accuracy and safety over time \citep{RN26}.
+
+
+The current environment of Large Language Models (LLMs) is marked by enormous growth and interdisciplinary applications, with research output increasing dramatically since 2021. This dynamic subject is currently divided into four major clusters: technological advances in \gls{nlp} and practical applications in education, medicine, speech recognition, and translation. In a technical sense, the field is propelled by the ongoing expansion of the transformer architecture, which is demonstrated in models such as the GPT series and LLaMA, as well as the improvement of alignment methods such as Reinforcement Learning from Human Feedback (RLHF) and "Constitutional AI" to guarantee outputs that are secure and beneficial. Although these models have the potential to revolutionize clinical decision-making and personalized learning, the field continues to confront obstacles such as "hallucinations,” biases in training data, and a lack of transparency because of their "black-box" nature \citep{Rn28}.
+\newline
+%\subsection{Semantic similarity}
+%Semantic textual similarity is a measure of semantic equivalence between two %sets of texts, such as words, sentences, or documents. Compared to the %straightforward choice of "similar" or "not similar," these approaches usually %offer a ranking or percentage that indicates the level of resemblance, which is %often calculated as semantic distance, which is inversely proportional to the %similarity between items. Because natural language is so versatile, developing %rule-based approaches for these measurements remains an important and %unresolved challenge in the field of Natural Language Processing %\citep{Chandrasekaran2020Evolution}. 
+
+%Semantic similarity has advanced significantly in the last three decades. Early techniques relied on the identification of identical words, which did not account for words that mean the same thing or identical words that mean different things. To address this, researchers have developed knowledge-based methods that utilize structured ontologies, such as WordNet, and corpus-based methods that leverage the "distributional hypothesis" with large-scale text data. Recent advancements in the field have shifted towards deep neural network-based methods \citep{Chandrasekaran2020Evolution}.
+
+\textbf{Few-shot learning and zero-shot learning} \newline
+\gls{fsl} is a subset of machine learning designed to rapidly gather accurate information from a very small amount of data or even zero data. This technique is inspired by the high-level reasoning of humans. Few-shot learning addresses the challenge of data scarcity, where the collection of a large quantity of data can be expensive or difficult. The method combines limited supervisory data with prior knowledge to train models, typically organised as N-way-K-shot tasks, where a "support set" supplies K samples for each of N categories to facilitate predictions for a distinct "query set.” To achieve this, few-shot learning uses several core strategies. It uses data augmentation to simulate broader data distributions, transfer learning to reuse features from auxiliary datasets, and meta-learning, which enables models to "learn to learn" by building mappings from historical tasks to new, unseen tasks \citep{Song2022A}. 
+
+Conversely, \gls{zsl} is a machine learning technique that classifies objects from "unseen" classes (target domain) using information transferred from a source domain of "seen" classes. This approach is critical for cases where labelled data are few or impossible to obtain, such as identifying endangered species or detecting new medical diseases. Zero-shot learning bridges the gap between known and unknown categories by utilising semantic information such as manually set attributes, word vectors, or text descriptions. This is usually accomplished using generative-based approaches that synthesise artificial visual features for unseen classes to turn the task into a typical supervised learning problem, or embedding-based approaches that learn a mapping function to associate visual features with semantic representations in a shared space \citep{Pourpanah2020A}.
+
+\subsection{Theoretical framework conclusion}
+The preceding sections have now established a theoretical foundation that we can build our research on. Together, they form a coherent pipeline that motivates the use of machine learning for automated story point prediction from user stories.
+
+Agile software development is discussed in detail, including some of its components like scrums and user stories. User stories will be the main focus of this study, and the estimation of them is of critical importance. Techniques such as Planning Poker and T-Shirt Sizing are widely used in practice, yet they remain vulnerable to cognitive biases, inconsistent team expertise, and compounding inaccuracies when requirements change frequently.
+
+This is where machine learning comes in; it offers a compelling alternative to the manual methods. Because user stories are written in natural language, they cannot be fed directly into a machine learning model. Natural Language Processing bridges this gap by transforming the textual content of user stories into numerical representations that capture semantic meaning.
+
+More recently, Large Language Models have emerged as particularly powerful tools for this task. Their transformer-based architecture allows them to capture deep contextual relationships within text, and capabilities such as few-shot and zero-shot learning mean they can generalise to new projects or domains even where labelled historical data is scarce — a common constraint in agile environments. This directly addresses one of the key limitations of earlier ML approaches, which depended heavily on large, project-specific datasets to produce reliable estimates.
+
+In summary, this study will take an in-depth look at the usage of machine learning in user story effort estimation and whether or not it is comparable to expert-based manual methods. This study is of high importance as scrums and projects in agile environments are highly dependent on accurate effort estimation to do proper planning. The next section will take a look at some of the approaches that have been taken in the past.
+
+\newpage
+\section{Systematic Literature Review}
+This section presents the findings of the systematic literature review derived from the 39 studies that met the final inclusion criteria. The analysis is structured to directly address the primary research question and its four associated sub-questions. To provide a clear chronological and thematic overview, the section first traces the evolution of research themes from 2015 to 2026, followed by a detailed breakdown of the specific machine learning models employed, including neural networks, transformer-based architectures, and Large Language Models.
+
+\subsection{Research questions}
+RQ: What are the current machine learning approaches for automating user story effort estimation in agile environments, and what limitations or challenges remain unaddressed in the literature? We expand on this research question using the following sub-research questions.\newline
+
+\begin{itemize}
+    \item \textbf{RQ1.1:} Which performance metrics and evaluation methods have been used to assess these machine learning models?
+    
+    \item \textbf{RQ1.2:} What datasets were used in the studies to test the different models?
+    
+    \item \textbf{RQ1.3:} Which methods achieved the most success?
+\end{itemize}
+
+
+\subsection{Search strategy}
+The review process was initiated by selecting four different databases for extracting studies, namely Scopus, IEEE Explore, Science Direct, and ACM. Table \ref{search_strings} presents the search strings used to collect the studies. 
+
+Scopus was selected for our study because it has a comprehensive and reliable scope. It contains over 90 million items and 27 100 serial titles. It indexes only peer-reviewed journals, which ensures that the literature has been validated by experts. Scopus has an advanced searching tool, which made searching for this project much easier \citep{schoombeeWhyScopusEssential}.
+
+IEEE Xplore was selected due to its unmatched technical depth. They publish almost a third of the world's technical literature. The content is peer-reviewed, so it is credible and high-quality \citep{WhyChooseIEEE}
+
+ScienceDirect is considered top-tier due to its massive library of 2500 peer-reviewed journals and 10000 books. It has very user-friendly search technology and allows for natural language searching. ScienceDirect allows for advanced citation exportation, which is a necessity when doing a study like this \citep{sciencedirect
+
+The selection of the Association for Computing Machinery (ACM) Digital Library is due to some of its unique advantages for a literature review. ACM made a strategic decision to orient its development around a well-indexed, searchable database of articles, making it easy to use for researchers. ACM's library is built by studying the changing behaviour of researchers, which ensures that the platform is aligned with how modern researchers use the academic content \citep{rousACMDigitalLibrary2001}.
+
+
+
+\subsection{Study selection}
+Scopus delivered 127 studies, IEEE Explore delivered 67 studies, Science Direct delivered 146 studies, and ACM delivered 159 studies. The studies were manually scanned for duplicates, and 69 duplicates were found. The remaining studies were then screened according to the criteria shown in Table \ref{criteria} \\
+
+
+\begin{table}[h]
+\centering
+\caption{studySelection Criteria}
+\label{criteria}
+\begin{tabular}{p{0.9\linewidth}}
+\toprule
+\textbf{Inclusion Criteria} \\
+\midrule
+Keep a studyif: \\
+It includes Agile or Scrum or user stories \\
+It involves effort estimation, story points, effort prediction, and so on. \\
+It uses machine learning, \gls{nlp}, deep learning, and regression. \\
+It is a peer-reviewed journal or conference study\\
+It is from 2010–2026 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+This process excluded 329 studies. The remaining 102 studies were sought to determine which ones could not be retrieved or are not publicly available. Eighteen studies could not be retrieved for various reasons, such as having to pay for access to the study or the URL not working. The studies were then individually accessed and read. 21 Reports were excluded according to the criteria mentioned in the PRISMA diagram figure \ref{prisma}.
+
+
+
+\newpage
+\begin{center}
+\end{center}
+
+\begin{tikzpicture}[
+box/.style={rectangle, draw, text width=7cm, align=left, minimum height=1.2cm},
+arrow/.style={->, thick},
+node distance=0.8cm
+]
+
+% Top row
+\node[box] (identified) {
+\textbf{Records identified from:}\\
+Databases (n = 500)\\
+\hspace*{1em} Scopus (n = 127) \\
+\hspace*{1em} IEEE Explore (n = 67) \\
+\hspace*{1em} Science Direct (n = 146) \\
+\hspace*{1em} ACM (n = 159) \\
+};
+
+\node[box, right=2.5cm of identified] (removed) {
+\textbf{Records removed before screening: 500}\\
+Duplicate records removed (n = 69)\\
+};
+
+% Main vertical flow
+\node[box, below= 2cm of identified] (screened) {
+\textbf{Records screened}\\
+(n = 431)
+};
+
+\node[box, right=2.5cm of screened] (excluded1) {
+\textbf{Records excluded}\\
+(n = 329)
+};
+
+\node[box, below=of screened] (sought) {
+\textbf{Reports sought for retrieval}\\
+(n = 102)
+};
+
+\node[box, right=2.5cm of sought] (notretrieved) {
+\textbf{Reports not retrieved}\\
+(n = 18)
+};
+
+\node[box, below= 2 cm of sought] (assessed) {
+\textbf{Reports assessed for eligibility}\\
+(n = 84)
+};
+
+\node[box, right=2.5cm of assessed] (excluded2) {
+\textbf{Reports excluded: 21}  \\
+(1) Not about user stories (n = 5)\\
+(2) No machine learning (n = 6)\\
+(3) Not emperical (n = 4)\\
+(4) No effort estimation (n = 4)\\
+(5) Data unavailable (n = 3)\\
+};
+
+\node[box, below=of assessed] (included) {
+\textbf{Studies included in review}\\
+(n = 38)\\[0.2cm]
+};
+
+% Arrows
+\draw[arrow] (identified) -- (screened);
+\draw[arrow] (screened) -- (sought);
+\draw[arrow] (sought) -- (assessed);
+\draw[arrow] (assessed) -- (included);
+
+% Side arrows
+\draw[arrow] (identified) -- (removed);
+\draw[arrow] (screened) -- (excluded1);
+\draw[arrow] (sought) -- (notretrieved);
+\draw[arrow] (assessed) -- (excluded2);
+\label{prisma}
+\end{tikzpicture}
+
+PRISMA 2020 diagram from \citep{Pagen71}
+\label{sec:relatedwork}
+\newpage
+\subsection{Overview of included studies}
+This systematic literature review encompasses 38 studies on agile software effort estimation published between 2015 and 2026, reflecting nearly a decade of research evolution in this domain. The selected studies demonstrate a clear progression from traditional machine learning approaches to increasingly sophisticated deep learning and large language model techniques for estimating story points and development efforts in agile contexts. 
+
+\subsection{Literature themes}
+From 2015 to 2019, the focus was mainly on establishing a baseline. These early studies establish baselines using classical machine learning algorithms like Support vector machines, such as in \citet{8596370} and neural networks, such as in \citet{8117004}. They were tested to determine whether they could outperform traditional non-ML methods. This was followed by a shift toward deep learning architectures, as in \citet{Kassem2023}. More recently, the field has been dominated by transformer-based models and Large Language Models (LLMs), including GPT-2 \citep{Fu2023611} and Llama-3 \citep{SEPULVEDAMONTOYA2025100189}, which utilise self-attention mechanisms to understand complex word dependencies. Table \ref{Model_fam} shows the different model families used from 2015 to 2026.
+The next section will take a look at the different model types that were used in the literature.
+
+
+\subsection{Machine learning approaches used}
+This review shows a clear shift in the way this problem has been approached over the years, mirroring broader advancements in artificial intelligence and machine learning.
+%models
+Neural networks have been tested in different studies throughout this period. It was first tested by \citet{PANDA2015772} in 2015 by testing General Regression Neural Network (GRNN), Probabilistic Neural Network (PNN), and Group Method of Data Handling. 
+(GMDH) Polynomial Neural Network and Cascade-Correlation Neural Network.The Cascade-Correlation method achieved the best results. Other studies have included neural networks, such as \citet{choetkiertikulDeepLearningModel2016} in 2016, \citet{8117004} in 2017, \citet{Bilgaiyan2019569} in 2019, \cite{Phan202375} in 2022. Neural Networks were also tested in a few 2023 studies alongside other methods. Neural networks are not used much in recent studies, as they do seem to be dependent on the type of data, but they appear in a few later studies as a baseline of comparison, which shows that they still have a place in the domain of effort estimation.
+
+In 2023, we saw the first transformer-based approach from \citet{Fu2023611} called the GPT2SP, which is a GPT-2 pre-trained model with a GPT-2 transformer-based
+architecture. This model improved the performance of the Deep-SE approach by 6\%-47\%. Other studies built on this in 2023, such as \citet{10.1145/3617555.3617877} using pre-trained bidirectional encoder representations from transformer (BERT) models and \citet{Tawosi20232677} replicating the GPT2SP study. The GPT2SP replication study found that this method cannot be considered state-of-the-art because the approach is not more effective than the median effort baseline. This does raise some suspicion about the accuracy of some of the results given in the studies. A study by \citet{Gamage2024139} showed that vector machines outperformed BERT and aligned better with human reasoning, which directly contradicts the dominant narrative that transformers are superior. Transformer-based approaches were also used in \citet{10.1145/3643916.3644417},\citet{Ahmad2025}, \cite{11273882}, \citet{Buyuk2025} \citet{Islam2025659}, \citet{11421842}, and \citep{Permana2024391}.
+
+Some recent studies have tested LLMs as a solution to the problem of effort estimation. \citep{11334617} proposed a large language model-based agent for agile effort estimation called the Software Effort Estimation Agent (SEEAgent). \citet{SEPULVEDAMONTOYA2025100189} introduced a finetuning of Meta's LLaMA 3.2 language model called Llama3SP. Their findings showed that a larger model outperformed a smaller transformer model.
+
+Most machine learning models can't directly use natural language as an input. The usage of Natural Language Processing is thus very important to transform user stories into a format that can be used in machine learning models.
+
+\subsection{Natural Language techniques used}
+The Natural Language Processing (NLP) methods used in Agile effort estimation have undergone a significant shift from context-less statistical representations to deep contextualized reasoning frameworks.
+
+ Early models relied on Term Frequency-Inverse Document Frequency (TF-IDF) and Bag-of-Words (BoW). These methods can give us significant information like the word frequencies, they fail to capture the relationships between terms. \citep{choetkiertikulDeepLearningModel2016}. Methods like Word2Vec, GloVe, and FastText represent words as dense vectors where semantically similar terms are grouped together \citep{8117004}. Modern research is dominated by BERT, RoBERTa, and GPT-2, which use self-attention mechanisms to understand words based on their surrounding context. \citep{11383851}.
+
+ The unique characteristics of user stories, their informal structure, domain-specific jargon, and the mixture of natural language with technical code—have directly driven the evolution of Natural Language Processing (NLP) techniques used for effort estimation. This study will look at different ways of representing the natural language of user stories alongside the testing of different machine learning models for the effort estimation.
+
+When comparing these models to one another, standardised metrics should be used to compare them; otherwise, the numbers carry no meaning. Different metrics measure different parts of the performance of these models. The next section will take a look at the different metrics that have been used in these studies.
+
+\subsection{Metrics used}
+The evaluation of software effort estimation models, particularly for story point estimation in agile development, employs diverse performance metrics. This section categorises and describes the metrics identified in the reviewed literature, as shown in \ref{metricstable}. The frequency of the metrics used can also be seen in Figure \ref{EvalMetrics}
+
+\gls{mae} is the most frequently employed metric across the reviewed studies, appearing in 19 studies including \citet{choetkiertikulDeepLearningModel2016}, \citet{10664177} and \citet{Tawosi20232677}. The MAE measures the average magnitude of errors between the predicted and actual story points without considering their direction. The MAE is less affected by outliers than other metrics \citep{10.1145/3643916.3644417}. According to \citet{11383851}, this is also intuitive and easy to understand. Equation \ref{eq:mae} shows the formula for MAE.
+\begin{equation}
+\mathrm{MAE} = \frac{1}{n} \sum_{i=1}^{n} |y_i - \hat{y}_i|
+\label{eq:mae}
+\end{equation}
+
+The Root Mean Squared Error (RMSE) and Mean Squared Error (MSE) are often used together, as can be seen in \citet{11385416}, \citet{Sappa202554}, \citet{Bilgaiyan2019569}, and other studies. MSE calculates the average of the squares of the errors, whereas RMSE is the square root of that.
+Equations \ref{RMSE} and \ref{MSE} show the formulas for RMSE and MSE, respectively.
+\begin{equation}
+\mathrm{RMSE} = \sqrt{\frac{1}{n} \sum_{i=1}^{n} (y_i - \hat{y}_i)^2}
+\label{rmse}
+\end{equation}
+\begin{equation}
+\mathrm{MSE} =\frac{1}{n} \sum_{i=1}^{n} (y_i - \hat{y}_i)^2
+\label{MSE}
+\end{equation}
+
+Prediction Accuracy (PRED(x)) was observed in six studies in the literature, including those by \citet{Bilgaiyan2019569} and \citet{11334617}. It is often denoted as PRED(25) or PRED(60), representing the proportion of projects for a given level of accuracy. Prediction accuracy is used in these studies because it provides practical insight by showing how often a model achieves a certain percentage level \citep{11334617}. 
+
+The Mean Magnitude of Relative Error (MMRE) is a classic metric in effort estimation research and is used in seven of the studies in this literature review, such as \citet{8117004} and \citet{11334617}. The MMRE is a statistical measure used to evaluate the accuracy of software effort estimation models by calculating the average percentage of error across a set of predictions \citep{11334617}. It presents a relatively normalised magnitude of error, which helps researchers understand the percentage difference between the actual target and estimated outcome \citep{11334617}. Equation \ref{mmre} shows the MMRE formula.
+\begin{equation}
+\mathrm{MMRE} = \frac{1}{n} \sum_{i=1}^{n} \frac{|y_i - \hat{y}_i|}{y_i}
+\label{mmre}
+\end{equation}
+R-squared (R²) is used by seven studies in this study, such as \citet{Sanchez20231}, \citet{PANDA2015772}, and \citet{Sanchez2022}. R² is the coefficient of determination, which measures how well a model handles the variability of the dependent variable \citep{11385416}. Equation \ref{r_squared} shows the formula for the R-squared.
+\begin{equation}
+R^2 = 1 - \frac{\sum_{i=1}^{n} (y_i - \hat{y}_i)^2}{\sum_{i=1}^{n} (y_i - \bar{y})^2}
+\label{r_squared}
+\end{equation}
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}
+    \begin{axis}[
+        ybar,
+        enlarge x limits=0.08,
+        legend style={at={(0.5,-0.25)},
+          anchor=north,legend columns=-1},
+        ylabel={Frequency (Number of studies)},
+        symbolic x coords={MAE, Accuracy, MSE, RMSE, MMRE, $R^2$, SA, PRED(x), MdAE, Conf. Mat., P/R/F1, MRE, Stat. Rank},
+        xtick=data,
+        nodes near coords,
+        nodes near coords align={vertical},
+        x tick label style={rotate=45,anchor=east},
+        title={Frequency of Evaluation Metrics in Effort Estimation Studies},
+        width=12cm,
+        height=8cm,
+        ymin=0, ymax=22,
+    ]
+    \addplot[fill=blue!40] coordinates {
+        (MAE, 19)
+        (Accuracy, 12)
+        (MSE, 9)
+        (RMSE, 9)
+        (MMRE, 7)
+        ($R^2$, 7)
+        (SA, 7)
+        (PRED(x), 6)
+        (MdAE, 5)
+        (Conf. Mat., 5)
+        (P/R/F1, 4)
+        (MRE, 3)
+        (Stat. Rank, 2)
+    };
+    \end{axis}
+    \end{tikzpicture}
+    \caption{Frequency of metrics used in the 39 reviewed studies (Data from Table A.3).}
+    \label{EvalMetrics}
+\end{figure}
+
+When looking at these metrics, we can see that there is a clear lack of standardisation. This can make it difficult to compare across different studies.  In this study, the popular metrics will be implemented, as well as metrics that make sense for our study.  According to Figure \ref{metricstable}, MAE is the most popular metric. It is both simple and easy to interpret, but this could reflect convenience over appropriateness. MAE provides the magnitude of the error, but not the direction \citep{khosh}. For story point estimation, where distributions are heavily skewed toward low values, this may systematically under-represent errors on high-effort tasks. 
+
+The models and metrics that are used in the studies are very dependent on the type and size of the dataset that it is tested on. Some models perform better on larger or smaller datasets. The next section will explore what datasets are very popular in the literature.
+
+\subsection{Datasets used}
+
+The Choetkiertikul et al. dataset is the most used dataset in the literature, appearing in \citet{Phan2022103}, \citet{Moufidi2026}, and other studies. This benchmark contains 23,313 user stories or issues collected from 16 large open-source projects distributed across nine major JIRA repositories, including Apache, Moodle and Spring. Its significance lies in being one of the first publicly available resources to provide effort estimation data at the issue level (individual tasks) rather than just the project level, making it essential for training modern sequence-based models \citep{choetkiertikulDeepLearningModel2016}
+
+The TAWOS dataset is a larger, newer alternative with 500,000 issues from 44 Agile projects and is sometimes used to address the limitations of the Choetkiertikul et al. dataset \citep{Gamage2024139}. This can be found in studies such as \citet{Yalçıner2024} and \citet{Gamage2024139}. Other large-scale alternatives mentioned in the sources include the NEO dataset mentioned in \citet{11421842}.
+
+Beyond the major benchmarks, several studies have introduced or utilised smaller and more specialised datasets to address specific research questions or contexts. Figure \ref{dataset_frequencies} shows how many times each dataset has been used.
+
+
+
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}
+    \begin{axis}[
+        ybar,
+        enlarge x limits=0.15,
+        ylabel={Frequency (Number of studies)},
+        xlabel={Datasets Used},
+        xlabel style={yshift=-40pt},
+        symbolic x coords={Choetkiertikul, Zia et al., Industrial, TAWOS, Custom/Zenodo, Other Public},
+        xtick=data,
+        nodes near coords,
+        nodes near coords align={vertical},
+        x tick label style={rotate=45,anchor=east},
+        title={Frequency of Datasets in Effort Estimation Studies},
+        width=12cm,
+        height=8cm,
+        ymin=0, ymax=20,
+    ]
+    \addplot[fill=green!60!black] coordinates {
+        (Choetkiertikul, 16)
+        (Zia et al., 8)
+        (Industrial, 5)
+        (TAWOS, 4)
+        (Custom/Zenodo, 2)
+        (Other Public, 6)
+    };
+    \end{axis}
+    \end{tikzpicture}
+    \caption{Frequency of datasets used across the 39 reviewed studies}
+    \label{dataset_frequencies}
+\end{figure}
+\newpage
+\subsection{What methods achieved the most success?}
+The literature presents a wide array of models, from traditional machine learning regressors to sophisticated deep learning and \gls{llm} architectures. Although performance metrics vary based on the dataset, project, and evaluation methodology, several models stand out for achieving state-of-the-art or exceptionally strong results. This section highlights the best-performing models for each dataset. Figure \ref{fig:all_models_mae} shows the performance of the different models.
+
+The Choetkiertikul et al. dataset contains 23,313 issues and serves as a foundational benchmark for most studies. One of the earliest models for this dataset was the LD-RNN from \citet{choetkiertikulDeepLearningModel2016}. It achieved an average MAE of 2.09 and consistently outperformed the baselines. Major improvements were observed with GPT2SP, which leveraged the GPT-2 architecture. It initially reported a median MAE of 1.16 for within-project scenarios, which was an improvement from that of Deep-SE \citep{Fu2023611}. A replication study by \citet{Tawosi20232677} found a bug in the original MAE calculation, suggesting that while GPT2SP still performs well, it is not as significant as originally reported. More recently, Llama3SP demonstrated superior efficiency, achieving outstanding accuracy with an MAE as low as 1.10 for specific projects such as Bamboo \citep{SEPULVEDAMONTOYA2025100189}.
+
+On the massive TAWOS dataset, alterBERT achieved the best results with an average MAE of 1.72 and an RMSE of 2.05 \citep{Permana2024391}. In another study on TAWOS, a model combining SBERT with XGBoost emerged as the top performer for 17 out of 26 projects \citep{Yalçıner2024}.In evaluations on the NEO dataset, which is another large dataset, task-specific transformer models such as GPT2SP and RoBERTa dominated, consistently reporting lower MAE and RMSE than both traditional ML and zero-shot LLMs \citep{11421842}.
+
+
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}
+    \begin{axis}[
+        ybar,
+        enlarge x limits=0.1,
+        legend style={at={(0.5,-0.3)},
+          anchor=north,legend columns=2},
+        ylabel={Mean Absolute Error (MAE)},
+        xlabel={Model / Dataset Combination},
+        xlabel style={yshift=-60pt},  % <-- ADD THIS LINE
+        % OR use this instead for more precise control:
+        % xlabel style={at={(axis description cs:0.5,-0.08)},anchor=north},
+        symbolic x coords={LD-RNN (C), GPT2SP (C), Llama3SP (C), alterBERT (T), SBERT+XGBoost (T), GPT2SP (N), RoBERTa (N)},
+        xtick=data,
+        xticklabel style={rotate=45,anchor=east,font=\small},
+        nodes near coords,
+        nodes near coords align={vertical},
+        nodes near coords style={font=\tiny},
+        title={MAE Comparison: Best Models per Dataset},
+        width=15cm,
+        height=8cm,
+        ymin=0, ymax=2.5,
+        ytick={0,0.5,1,1.5,2,2.5},
+    ]
+    
+    \addplot[fill=teal!70] coordinates {
+        (LD-RNN (C), 2.09)
+        (GPT2SP (C), 1.16)
+        (Llama3SP (C), 1.10)
+        (alterBERT (T), 1.72)
+        (SBERT+XGBoost (T), 1.72)
+        (GPT2SP (N), 1.16)
+        (RoBERTa (N), 1.16)
+    };
+    
+    \end{axis}
+    \end{tikzpicture}
+    \caption{MAE values for top-performing models across datasets. (C) = Choetkiertikul dataset, (T) = TAWOS dataset, (N) = NEO dataset. Lower MAE indicates better performance. Llama3SP achieves the best overall MAE of 1.10 on the Choetkiertikul dataset (Bamboo project).}
+    \label{fig:all_models_mae}
+\end{figure}
+\newpage
+When we look at the model that achieved the best accuracy for each study from 2015 to 2026, we can see that there are certain model types that emerge as the winner more often than not. In Figure \ref{winner_models}, we can see the models that emerge as the best models the most often.
+
+From the studies found between 2015 and 2026, transformer-based or Large Language Model approaches have emerged as the most successful models in 14 of the 39 studies in this review. Their rise is relatively recent, beginning around 2022 with fine-tuned BERT variants by \citet{DEBORTOLIFAVERO2022106886} and accelerating through 2023–2026 with models such as GPT2SP \citep{Fu2023611}, RoBERTa \citep{11383851}, and multi-agent \gls{llm} systems, with the most recent results achieving MAE values as low as 0.35 \citep{11334617}. 
+
+Ensemble and boosting methods are the second most represented family with 8 studies, demonstrating sustained relevance across the entire period. From Stochastic Gradient Boosting \citep{Satapathy2017191} in 2017 through to \gls{llm}-integrated ensemble frameworks in 2026 \citep{Moufidi2026}.
+
+Neural Networks are the most successful model in 6 of the 39 studies, while deep learning is only successful in 4 studies. Classical machine learning approaches such as SVMs and Random Forests appear in 4 studies and, while rarely the state-of-the-art in later years, continue to serve as strong components within hybrid and ensemble pipelines.
+
+
+
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    width=14cm,
+    height=8cm,
+    bar width=0.7cm,
+    enlarge x limits=0.2,
+    ylabel={Number of studies},
+    xlabel={Model Family},
+    xlabel style={yshift=-60pt},
+    symbolic x coords={T/L, Ens, NN, DL, CML, Other},
+    xtick=data,
+    xticklabels={Transformer/llm, Ensemble/Boosting, ANN/GNN, Deep Learning/RNN, Classical ML, Other},
+    xticklabel style={
+        rotate=30,
+        anchor=east,
+        font=\small
+    },
+    nodes near coords,
+    nodes near coords align={vertical},
+    ymin=0,
+    ymax=16,
+    grid=major,
+    grid style=dashed,
+    title={Distribution of Model Families in Literature Review}
+]
+
+\addplot coordinates {
+    (T/L, 14)
+    (Ens, 8)
+    (NN, 6)
+    (DL, 4)
+    (CML, 4)
+    (Other, 4)
+};
+\label{winner_models}
+\end{axis}
+\end{tikzpicture}
+
+\newpage 
+\subsection{What limitations or research gaps were identified in the se studies}
+Several key research gaps can be identified within these studies, which are meant to be improved on by future work. This section looks at some of the limitations identified in the studies and which of those can be improved upon in this study. 
+
+A significant gap exists between academic research and industrial practice. Most of the current studies rely on open-source benchmarks like the \citet{choetkiertikulDeepLearningModel2016} dataset and the TAWOS dataset, which might not accurately reflect the complexities, vocabulary, or team dynamics of a commercial software project. This gets mentioned in \citet{Yalçıner2024}, \citet{SEPULVEDAMONTOYA2025100189}, \citet{10.1145/3643916.3644417} and other studies.
+
+Many high-performing models, particularly deep learning architectures and ensemble methods, operate with a lack of transparency, which makes it difficult for developers to trust or justify estimates \citep{Ahmad2025}. There is a clear research gap in integrating Explainable AI techniques to provide justification for model outputs \citep{Sappa202554}. 
+
+A Problem frequently encountered is the lack of issues at project starts and an imbalance in story point values, particularly for higher-effort tasks as mentioned in \citet{Permana2024391} and \citet{Porru2016}. Furthermore, informal requirement texts, which contain mixed source code, numerical data, or inconsistent vocabulary, can possibly pose a challenge for standard \gls{nlp} techniques \citet{Catak2024}. Gaps remain in developing robust methods for noise filtering and handling out-of-vocabulary words in specialised domains.
+
+Current models treat the estimation as a purely linguistic or statistical problem, but they are overlooking the human element. Research gaps exist in incorporating qualitative and dynamic data, such as team dynamics and developer experience. This is mentioned in \citet{Yalçıner2024}, \citet{8117004} and other studies.
+
+
+\subsection{Summary of findings}
+This systematic review of 39 studies published between 2015 and 2026 reveals a clear and progressive trajectory in agile software effort estimation research, moving from traditional machine learning methods to increasingly sophisticated deep learning and large language model architectures. Early studies, predominantly conducted between 2015 and 2019, focused on establishing baseline performance using neural networks, support vector machines, and decision trees. From 2022 onwards, the field pivoted toward sequence-based architectures, with Recurrent Neural Networks becoming dominant before transformer-based models began to be adopted in 2023. This evolution mirrors broader advancements in the artificial intelligence field and reflects a shift from handcrafted feature engineering to learned representations.
+
+The models in the reviewed studies were evaluated using a range of performance metrics, with the Mean Absolute Error (MAE) being the most widely adopted, appearing in 19 of the 39 studies. Other commonly used metrics include RMSE, MSE, MMRE, PRED(x), and R², each offering complementary perspectives on model accuracy. However, the diversity of metrics employed across studies presents challenges for direct cross-study comparison, as different methodological choices can significantly influence reported performance outcomes.
+
+The two most widely used benchmarks in the literature are the Choetkiertikul et al. dataset, comprising 23,313 issues from 16 open-source projects, and the larger TAWOS dataset, which contains 500,000 issues from 44 agile projects. The prevalence of these shared benchmarks has facilitated meaningful cross-study comparisons, although several studies have noted their limitations and introduced supplementary or domain-specific datasets to address specific research contexts.
+
+Among the best-performing models, Llama3SP demonstrated the strongest results on the Choetkiertikul et al. benchmark, achieving an MAE as low as 1.10 on specific projects, narrowly outperforming GPT2SP, which represented a substantial improvement over earlier approaches such as Deep-SE. On the TAWOS dataset, alterBERT achieved the most competitive overall results, with an average MAE of 1.72 and an RMSE of 2.05, whereas a hybrid SBERT-XGBoost model emerged as the top performer across the majority of individual projects. Collectively, these findings indicate that fine-tuned transformer and \gls{llm}-based models currently represent the state of the art in story point estimation, although replication studies caution that reported performance gains are not always as significant as initially claimed.
+\newpage

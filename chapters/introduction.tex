@@ -1,0 +1,173 @@
+\mychapter{Introduction}{Introduction}{}
+\label{chap:introduction}
+
+\mysection{Thesis overview}{Thesis Overview}
+\label{sec:overview}
+
+This study addresses a central challenge in modern software engineering: accurately estimating effort in agile development environments. To do so, it compares a range of estimation models and evaluates their relative strengths and limitations. A company will provide the study will company data for evaluation. The company will be referred to in this study as company ABC.
+
+This section begins by establishing the necessary background in agile software development, introducing foundational concepts such as the user story and its role in the estimation process. From there, the problem of effort estimation is formally defined, and the motivations for tackling it are articulated. The section then sets out the study's aims and objectives, providing a clear direction for the work that follows, before defining its scope and the boundaries within which the research operates. 
+
+\subsection{Background}
+Agile methodology is a way to break a project into smaller parts. These smaller parts are then divided among people and later assembled  \citep{geeksforgeeks}. Agile software development is based on continuous improvement and the value of human elements in the development process. The Agile framework intentionally places higher importance on adaptability and direct collaboration to uncover better ways of developing software \citep{RN20}. 
+There are many popular Agile methodologies, such as Kanban, \gls{xp}, and Scrum, but they are all based on the foundation of Agile methodology. Scrum is an extremely popular technique used by many small teams and includes sprints \citep{WhatIsAgile}. Scrum structures work into time-boxed sprints. Each cycle begins with sprint planning, where high-priority items from previous scrums are prioritised, and the work is divided among development teams. The sprint concludes with a review of the sprint to stakeholders to make improvements for the subsequent iterations \citep{WhatScrumGuide}. 
+
+A user story is the smallest unit of work in an agile framework. A user story describes the end goal from the user's perspective. User stories are usually a few sentences written in natural language to provide a summary of the desired outcome. User stories are usually given in a simple sentence in the following format: “As a [persona], I [want to], [so that]” \citep{WhatIsAgile}. User stories use a relative estimation technique called "story points." Story points are decided using various estimation techniques and are affected by various factors such as complexity, risks, and dependencies \citep{WhatAreStory}.
+
+Story Points are an abstract and relative measurement unit  that reflects the size, complexity, and inherent risks associated with a task \citep{MEILIANA2023186}. Other traditional techniques estimate effort in absolute time (hours or days), but story points represent relative effort \citep{11273882}. A popular estimation method is the Fibonacci sequence, where the gap between numbers increases and reflects the greater uncertainty of more complex tasks. Table \ref{Fib} illustrates the Fibonacci sequence. Relative estimation is more accurate than absolute estimation because humans compare more reliably than they predict absolute values.
+\begin{table}[h]
+\centering
+\caption{Fibonacci Sequence , where n represents increasing task complexity and Fn represents the corresponding effort estimation.}
+\begin{tabular}{c c}
+\toprule
+$n$ & $F_n$ \\
+\midrule
+0 & 0 \\
+1 & 1 \\
+2 & 1 \\
+3 & 2 \\
+4 & 3 \\
+5 & 5 \\
+6 & 8 \\
+7 & 13 \\
+8 & 21 \\
+9 & 34 \\
+10 & 55 \\
+\bottomrule
+\label{Fib}
+\end{tabular}
+\end{table}
+
+Although Agile methodologies prioritise flexibility and collaboration, their dependence on subjective estimation techniques can undermine the consistency and reliability of effort predictions. This creates a unique conundrum where two teams could be working on identical user stories and may arrive at vastly different estimates, and even the same team may produce inconsistent results across different sprints. This problem is explored in the next section.
+\newpage
+
+
+\subsection{Problem statement}
+Effort estimation is a critical part of developing a successful software project. It directly affects planning, resource allocation, and delivery times \citep{11334617}. In Agile software development, user stories represent client requirements \citep{Permana2024391}. Effort estimation in agile environments is often performed using collaborative techniques that rely heavily on human experience.
+
+Recent advances in artificial intelligence, particularly machine learning and natural language processing, have provided new opportunities to support or automate the effort estimation process. User stories are typically written in natural language, which allows computational techniques to analyse and estimate their difficulty. However, effectively leveraging these technologies to predict user story efforts remains an ongoing research challenge, particularly in extracting meaningful information from textual descriptions.
+
+Despite the availability of collaborative estimation techniques such as Planning Poker, effort estimation in agile development remains inconsistent and subjective, as it relies heavily on individual experience and expert judgment. Although AI-driven approaches offer promising alternatives, existing methods struggle to effectively extract meaningful features from the natural language descriptions used in user stories, limiting their predictive accuracy and practical adoption. 
+
+Furthermore, most existing studies on AI-driven effort estimation have been conducted using publicly available datasets, raising concerns about the generalizability and real-world credibility of their findings. These datasets may not accurately reflect the diversity and complexity of user stories encountered in actual software development projects, thus limiting the practical applicability of the proposed model. 
+
+\newpage
+\subsection{Motivation}
+Being able to accurately estimate the effort of user stories is central to the agile software development process. Most teams still rely on expert-based techniques to assign story points. In a thorough analysis of 25 main papers, \citet{Usman} discovered that most approaches, whether subjective or objective (such as neural networks), typically failed to achieve the industry-standard accuracy level of Pred(25). This also negatively impacts the confidence of stakeholders. Figure \ref{methods} shows three manual methods, namely, \gls{ucp}, modified \gls{ucp} and Expert Judgement, which were tested by \citet{Usman}. This study compared these methods with linear regression and neural networks. This graph greatly simplifies the study, but does highlight the need for an exploration into machine learning methods.
+
+The precision of these estimates has a massive impact on business activities such as budgeting, resource allocation, and sprint commitments. Underestimation can have consequences such as schedule and budget overruns, whereas overestimation can have consequences such as misallocated resources and a diminished competitive edge \citep{choetkiertikulDeepLearningModel2016}. The Standish Group CHAOS 2020 survey of software industry practitioners reported that 60\% of software projects are delivered later than expected \citep{10.1145/3597503.3623349}.
+
+Currently, Agile teams are highly reliant on expert-based methods for story points, such as planning poker \citep{choetkiertikulDeepLearningModel2016}. This usually leads to inconsistency in the effort that tasks are estimated. Estimates are usually hindered by cognitive biases, such as the anchoring effect, where opinions are influenced by team members who are confident \citep{MEILIANA2023186}. Expert estimation requires significant time and effort, which is not always available in fast-paced business environments \citep{MEILIANA2023186}.
+
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+    \begin{axis}[
+        width=0.9\textwidth,
+        height=7cm,
+        ybar,
+        bar width=12pt,
+        ylabel={MRE (\%)},
+        xlabel={Technique},
+     xlabel style={yshift=-60pt},
+        xtick=data,
+        xticklabels={
+            UCP Mod.,
+            UCP,
+            Expert Judg.,
+            Linear Reg.,
+            Neural Nets
+        },
+        xticklabel style={rotate=30, anchor=east},
+        enlarge x limits=0.2,
+        ymin=0, ymax=100,
+        legend style={
+            at={(0.5,-0.25)},
+            anchor=north,
+            legend columns=-1,
+            draw=none
+        },
+        %title={MRE Ranges Across Techniques},
+        error bars/y dir=both,
+        error bars/y explicit
+    ]
+
+    % Min-Max ranges as error bars; point = midpoint
+    \addplot+[
+        error bars/.cd,
+        y dir=both,
+        y explicit
+    ] coordinates {
+        (1,6.5)  % UCP Mod midpoint (2-11)
+        (2,15.5) % UCP midpoint (10-21)
+        (3,20)   % Expert Judgment midpoint (8-32)
+        (4,34)   % Linear Regression midpoint (11-57)
+        (5,48)   % Neural Nets midpoint (6-90)
+    };
+    \addlegendentry{MRE Range (min--max)}
+
+    % Draw min and max annotations manually
+    \node[above, font=\tiny] at (axis cs:1,11) {2--11};
+    \node[above, font=\tiny] at (axis cs:2,21) {10--21};
+    \node[above, font=\tiny] at (axis cs:3,32) {8--32};
+    \node[above, font=\tiny] at (axis cs:4,57) {11--57};
+    \node[above, font=\tiny] at (axis cs:5,90) {6--90};
+
+    \end{axis}
+    \end{tikzpicture}
+    \caption{Comparison of \gls{mre} ranges across five estimation techniques. The values shown represent the minimum to maximum reported accuracy percentages from the reviewed studies. Adapted from \citet{Usman}.}
+    \label{methods}
+\end{figure}
+
+\newpage
+\subsection{Aims and Objectives}
+\subsubsection{Aim}
+This study aims to evaluate the effectiveness of artificial intelligence (AI) techniques in improving the effort estimation of agile user stories through machine learning and natural language processing methods. By analysing textual user story descriptions, multiple AI methods were compared to identify which method most accurately predicts the relative implementation effort, thereby contributing to the growing body of knowledge in this domain.
+\subsubsection{Objectives}
+The primary goal of this study is to evaluate and compare the performance of various machine learning models for the effort estimation of user stories using both a publicly available benchmark dataset and proprietary data from company ABC.
+\newline
+\begin{enumerate}
+    \item Exploring user story representation options.
+    \item Implement different machine learning models that represent different approaches. The different models that will be implemented are discussed later in the study.
+    \item Train the models on a public dataset. 
+    \item Explore the validity of loss function customisation to capture desired performance constraints.
+    \item Apply the same models to company ABC's internal user story data.
+    \item Compare model performance across both datasets using both standard  metrics and industry-standard agile estimation metrics.
+    \item Recommend the most suitable model(s) for integration into the company ABC agile workflow based on a balanced assessment of predictive accuracy, interpretability, and operational overhead.
+    \item Identify key insights on factors that affect the effectiveness of machine learning models in the agile effort estimation domain.
+\newpage
+
+\end{enumerate}
+\subsection{Scope}
+This study has several data-related limitations. The dataset should not include team information, and user story difficulty can vary significantly depending on the individual completing it, a factor that cannot be accounted for without team member information. The study is further constrained by the size, completeness, and historical consistency of company ABC datasets. Additionally, effort estimation practices may have evolved over time within company ABC, and unless explicitly modelled, any such historical shifts in team will not be adjusted. A broader limitation is the scarcity of publicly available datasets in this domain, which restricts the opportunities for external validation or comparison.
+
+
+From a computational standpoint, the study was conducted on an HP ZBook Fury G1i 16-inch Mobile Workstation PC provided by the company ABC. While the machine has high specifications, it remains a single-laptop environment, which may become a limiting factor if the study's computational demands prove intensive. The specifications are listed in Table \ref{tab:device-specs}.
+
+ 
+
+
+
+\begin{table}[h]
+\centering
+\caption{Device Specifications}
+\label{tab:device-specs}
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Specification} & \textbf{Value} \\
+\hline
+Processor & Intel(R) Core(TM) Ultra 7 265HX (2.60 GHz) \\
+\hline
+Installed RAM & 32.0 GB (31.4 GB usable) \\
+\hline
+Device ID & 35F432F1-831B-4E9C-BDE5-75A649527A3C \\
+\hline
+Product ID & 00330-80000-00000-AA778 \\
+\hline
+System type & 64-bit operating system, x64-based processor \\
+\hline
+\end{tabular}
+\end{table}
+These limitations highlight the inherent difficulty of developing machine learning models capable of accurately estimating the effort required to complete user stories. Variability in team composition, inconsistencies in historical data, and the scarcity of publicly available datasets all contribute to a problem space that is both complex and difficult to generalise across organisations. Despite these challenges, this study presents a meaningful opportunity to explore a domain that remains under-represented in academic and applied research.
+\newpage

@@ -10,6 +10,7 @@
 *.lot
 *.nlo
 *.nls
+*.nlg
 *.out
 *.run.xml
 *.synctex.gz

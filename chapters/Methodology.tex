@@ -1,2 +1,191 @@
 \mychapter{Methodology}{Methodology}{}
 \label{chap:Methodology}
+\section{Research design}
+\label{sec:research-design}
+% Overview of the methodological approach and how the components fit together.
+% Restate the research questions/objectives and reference a pipeline diagram if available.
+\begin{table}[htbp]
+    \centering
+    \caption{Experimental matrix. Each cell denotes one experimental
+             condition, evaluated on every dataset described in
+             Section~\ref{sec:data}. \checkmark~indicates a condition
+             included in this study; \textemdash~indicates a condition
+             excluded for the reason noted.}
+    \label{tab:experiment_matrix}
+    \begin{tabular}{lcccc}
+        \toprule
+         & \multicolumn{4}{c}{\textbf{Model}} \\
+        \cmidrule(lr){2-5}
+        \textbf{Representation} & Median & ABE0 & XGBoost & Fine-tuned LLM \\
+        \midrule
+        TF-IDF          & --- & \checkmark & \checkmark & ---$^{a}$ \\
+        FastText        & --- & \checkmark & \checkmark & ---$^{a}$ \\
+        SBERT           & --- & \checkmark & \checkmark & ---$^{a}$ \\
+        LLM embeddings  & --- & \checkmark & \checkmark & ---$^{a}$ \\
+        \midrule
+        None (end-to-end)$^{b}$ & \checkmark & --- & --- & \checkmark \\
+        \bottomrule
+    \end{tabular}
+
+    \vspace{0.5em}
+    \begin{minipage}{0.85\textwidth}
+        \footnotesize
+        $^{a}$ Excluded: transformer-based models perform their own
+        sub-word tokenisation and learn representations internally,
+        making an external representation redundant. \\
+        $^{b}$ The median baseline ignores story text entirely; the
+        fine-tuned model consumes raw text directly.
+    \end{minipage}
+\end{table}
+\newpage
+
+\section{Data}
+\label{sec:data}
+\subsubsection{Choetkiertikul et al.}
+The Choetkiertikul et al dataset is a large dataset that was developed specifically for story-point estimation. \cite{choetkiertikulDeepLearningModel2016} notes that it is the first dataset to focus on individual issues rather than project-level issues in traditional effort estimation datasets. It is comprised of 23 313 user stories or issues from 16 large open-source projects. For each issue, the researchers extracted the story point value, title, and description. Only projects with more than 300 issues assigned story points were included, and 2.66\% of issues were filtered out \cite{choetkiertikulDeepLearningModel2016}. Table \ref{tab:repo_stats} shows the details of each project.
+
+
+
+
+
+
+
+\begin{table}[htbp]
+\centering
+\setlength{\tabcolsep}{4pt}
+\resizebox{1.1\textwidth}{!}{%
+\begin{tabular}{llcccccccccccc}
+\toprule
+Repo. & Project & Abb. & \# issues & min SP & max SP & mean SP & median SP & mode SP & var SP & std SP & mean TD & length & LOC \\
+\midrule
+Apache & Mesos & ME & 1680 & 1 & 40 & 3.09 & 3 & 3 & 5.87 & 2.42 & 181.12 & & 247,542 \\
+ & Usergrid & UG & 482 & 1 & 8 & 2.85 & 3 & 3 & 1.97 & 1.40 & 108.60 & & 639,110 \\
+\midrule
+Appcelerator & Appcelerator Studio & AS & 2919 & 1 & 40 & 5.64 & 5 & 5 & 11.07 & 3.33 & 124.61 & & 2,941,856 \\
+ & Aptana Studio & AP & 829 & 1 & 40 & 8.02 & 8 & 8 & 35.46 & 5.95 & 124.61 & & 6,536,521 \\
+ & Titanium SDK/CLI & TI & 2251 & 1 & 34 & 6.32 & 5 & 5 & 25.97 & 5.10 & 205.90 & & 882,986 \\
+\midrule
+DuraSpace & DuraCloud & DC & 666 & 1 & 16 & 2.13 & 1 & 1 & 4.12 & 2.03 & 70.91 & & 88,978 \\
+\midrule
+Atlassian & Bamboo & BB & 521 & 1 & 20 & 2.42 & 2 & 1 & 4.60 & 2.14 & 133.28 & & 6,230,465 \\
+ & Clover & CV & 384 & 1 & 40 & 4.59 & 2 & 1 & 42.95 & 6.55 & 124.48 & & 890,020 \\
+ & JIRA Software & JI & 352 & 1 & 20 & 4.43 & 3 & 5 & 12.35 & 3.51 & 114.57 & & 7,070,022 \\
+\midrule
+Moodle & Moodle & MD & 1166 & 1 & 100 & 15.54 & 8 & 5 & 468.53 & 21.65 & 88.86 & & 2,976,645 \\
+\midrule
+Lsstcorp & Data Management & DM & 4667 & 1 & 100 & 9.57 & 4 & 1 & 275.71 & 16.61 & 69.41 & & 125,651 \\
+\midrule
+Mulesoft & Mule & MU & 889 & 1 & 21 & 5.08 & 5 & 5 & 12.24 & 3.50 & 81.16 & & 589,212 \\
+ & Mule Studio & MS & 732 & 1 & 34 & 6.40 & 5 & 5 & 29.01 & 5.39 & 70.99 & & 16,140,452 \\
+\midrule
+Spring & Spring XD & XD & 3526 & 1 & 40 & 3.70 & 3 & 1 & 10.42 & 3.23 & 78.47 & & 107,916 \\
+\midrule
+Talendforge & Talend Data Quality & TD & 1381 & 1 & 40 & 5.92 & 5 & 8 & 26.96 & 5.19 & 104.86 & & 1,753,463 \\
+ & Talend ESB & TE & 868 & 1 & 13 & 2.16 & 2 & 1 & 2.24 & 1.50 & 128.97 & & 18,571,052 \\
+\bottomrule
+\end{tabular}
+}
+\caption{Adapted from \citet{choetkiertikulDeepLearningModel2016}}
+\label{tab:repo_stats}
+\end{table}
+\newpage
+
+
+\subsubsection{Company ABC dataset }
+The empirical evaluation of this study is conducted on a proprietary dataset provided by company ABC. The dataset comprises 45 user stories extracted from an industrial agile software development environment.  The data was made available under a specific testing agreement to evaluate different machine learning methods to determine the best way to estimate the effort of the agile user stories.
+
+The dataset is structured as a single tabular file consisting of 45 records (rows) and 11 features (columns). The target variable for predictive modelling tasks is story points, representing the agile effort estimate assigned by the development team. The development team did some preprocessing prior to sending the data, which has created a few of the columns. Figure \ref{company ABC_dataset} shows the columns and the descriptions. More data will be made available for this study on a later date, but this will allow for a good foundation at the beginning of the study.
+
+Due to the proprietary nature of the requirement specifications, the raw dataset cannot be made publicly available. Access was granted exclusively for the duration of this research project under a Non-Disclosure Agreement (NDA) with company ABC. Researchers seeking to replicate the methodology on similar data are advised to utilise public-domain agile datasets like the \citet{choetkiertikulDeepLearningModel2016} dataset.
+
+
+
+\begin{table}[h!]
+\centering
+\caption{Dataset Column Descriptions }
+\label{tab:compact}
+\begin{tabular}{l l}
+\toprule
+\textbf{Column Name} & \textbf{Description}  \\
+\midrule
+summary & Short title of task/user story \\
+description & Full requirement details \\
+summary complex words & Complex words in summary  \\
+description complex words & Complex words in description \\
+story points & Agile effort estimate  \\
+word\_count & Total words in description  \\
+sent\_count & Number of sentences in description\\
+avg\_word\_length & Avg chars per word in description  \\
+complexity\_score & Derived complexity metric \\
+tech\_term\_ratio & Technical term density \\
+action\_verb\_count & Count of action verbs \\
+\bottomrule
+\label{company ABC_dataset}
+\end{tabular}
+\end{table}
+\subsection{Data source and collection}
+\label{subsec:data-source}
+% Where the data comes from, how it was gathered, the time period covered,
+% and any licensing or ethical considerations.
+
+\subsection{Data description}
+\label{subsec:data-description}
+% Variables/features, units, sample size, and data types.
+
+\subsection{Exploratory data analysis}
+\label{subsec:eda}
+% Distributions, correlations, and key observations from the data.
+
+
+\section{Data preprocessing}
+\label{sec:preprocessing}
+
+\subsection{Data cleaning}
+\label{subsec:cleaning}
+% Handling missing values, outliers, and duplicates.
+
+\subsection{Data transformation}
+\label{subsec:transformation}
+% Normalisation/scaling and encoding of categorical variables.
+
+\subsection{Feature engineering and selection}
+\label{subsec:feature-engineering}
+% Derived features and the feature selection strategy.
+
+\subsection{Data splitting}
+\label{subsec:data-splitting}
+% Train/validation/test split and any resampling or cross-validation scheme.
+
+
+\section{Modelling}
+\label{sec:modelling}
+
+\subsection{Model selection}
+\label{subsec:model-selection}
+% Which algorithms were considered and the rationale for each.
+
+\subsection{Model description}
+\label{subsec:model-description}
+% The theory and mathematical formulation behind each model.
+
+\subsection{Hyperparameter tuning}
+\label{subsec:hyperparameter-tuning}
+% Search strategy (grid, random, or Bayesian) and tuned parameters.
+
+
+\section{Evaluation}
+\label{sec:evaluation}
+
+\subsection{Evaluation metrics}
+\label{subsec:metrics}
+% Metrics used (e.g. accuracy, F1, RMSE, AUC) and why they were chosen.
+
+\subsection{Validation strategy}
+\label{subsec:validation}
+% k-fold cross-validation, holdout, and baseline comparisons.
+
+
+\section{Experimental setup}
+\label{sec:experimental-setup}
+% Software, libraries, hardware, and reproducibility details
+% (random seeds, environment configuration).

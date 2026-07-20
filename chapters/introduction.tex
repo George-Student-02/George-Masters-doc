@@ -16,7 +16,7 @@ A user story is the smallest unit of work in an agile framework. A user story de
 Story Points are an abstract and relative measurement unit  that reflects the size, complexity, and inherent risks associated with a task \citep{MEILIANA2023186}. Other traditional techniques estimate effort in absolute time (hours or days), but story points represent relative effort \citep{11273882}. A popular estimation method is the Fibonacci sequence, where the gap between numbers increases and reflects the greater uncertainty of more complex tasks. Table \ref{Fib} illustrates the Fibonacci sequence. Relative estimation is more accurate than absolute estimation because humans compare more reliably than they predict absolute values.
 \begin{table}[h]
 \centering
-\caption{Fibonacci Sequence , where n represents increasing task complexity and Fn represents the corresponding effort estimation.}
+\caption{Fibonacci Sequence, where n represents increasing task complexity and Fn represents the corresponding effort estimation.}
 \begin{tabular}{c c}
 \toprule
 $n$ & $F_n$ \\
@@ -37,7 +37,7 @@ $n$ & $F_n$ \\
 \end{tabular}
 \end{table}
 
-Although Agile methodologies prioritise flexibility and collaboration, their dependence on subjective estimation techniques can undermine the consistency and reliability of effort predictions. This creates a unique conundrum where two teams could be working on identical user stories and may arrive at vastly different estimates, and even the same team may produce inconsistent results across different sprints. This problem is explored in the next section.
+Although Agile methodologies prioritize flexibility and collaboration, their dependence on subjective estimation techniques can undermine the consistency and reliability of effort predictions. This creates a unique conundrum where two teams could be working on identical user stories and may arrive at vastly different estimates, and even the same team may produce inconsistent results across different sprints. This problem is explored in the next section.
 \newpage
 
 
@@ -124,13 +124,13 @@ Currently, Agile teams are highly reliant on expert-based methods for story poin
 \subsubsection{Aim}
 This study aims to evaluate the effectiveness of artificial intelligence (AI) techniques in improving the effort estimation of agile user stories through machine learning and natural language processing methods. By analysing textual user story descriptions, multiple AI methods were compared to identify which method most accurately predicts the relative implementation effort, thereby contributing to the growing body of knowledge in this domain.
 \subsubsection{Objectives}
-The primary goal of this study is to evaluate and compare the performance of various machine learning models for the effort estimation of user stories using both a publicly available benchmark dataset and proprietary data from company ABC.
+The objectives of this study are to:
 \newline
 \begin{enumerate}
     \item Exploring user story representation options.
     \item Implement different machine learning models that represent different approaches. The different models that will be implemented are discussed later in the study.
     \item Train the models on a public dataset. 
-    \item Explore the validity of loss function customisation to capture desired performance constraints.
+    \item Explore the validity of loss function customization to capture desired performance constraints.
     \item Apply the same models to company ABC's internal user story data.
     \item Compare model performance across both datasets using both standard  metrics and industry-standard agile estimation metrics.
     \item Recommend the most suitable model(s) for integration into the company ABC agile workflow based on a balanced assessment of predictive accuracy, interpretability, and operational overhead.
@@ -156,7 +156,7 @@ From a computational standpoint, the study was conducted on an HP ZBook Fury G1i
 \hline
 \textbf{Specification} & \textbf{Value} \\
 \hline
-Processor & Intel(R) Core(TM) Ultra 7 265HX (2.60 GHz) \\
+Processor & Intel® Core™ Ultra 7 265HX (2.60 GHz) \\
 \hline
 Installed RAM & 32.0 GB (31.4 GB usable) \\
 \hline
@@ -168,5 +168,5 @@ System type & 64-bit operating system, x64-based processor \\
 \hline
 \end{tabular}
 \end{table}
-These limitations highlight the inherent difficulty of developing machine learning models capable of accurately estimating the effort required to complete user stories. Variability in team composition, inconsistencies in historical data, and the scarcity of publicly available datasets all contribute to a problem space that is both complex and difficult to generalise across organisations. Despite these challenges, this study presents a meaningful opportunity to explore a domain that remains under-represented in academic and applied research.
+These limitations highlight the inherent difficulty of developing machine learning models capable of accurately estimating the effort required to complete user stories. Variability in team composition, inconsistencies in historical data, and the scarcity of publicly available datasets all contribute to a problem space that is both complex and difficult to generalize across organizations. Despite these challenges, this study presents a meaningful opportunity to explore a domain that remains under-represented in academic and applied research.
 \newpage
